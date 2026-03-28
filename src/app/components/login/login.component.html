@@ -1,0 +1,38 @@
+<main class="login-page">
+  <section class="login-card">
+    <div class="login-copy">
+      <p class="eyebrow">Equipment Rental System</p>
+      <h1>Sign in</h1>
+    </div>
+
+    <form class="login-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <label>
+        <span>Username</span>
+        <input type="text" formControlName="username" placeholder="Enter username" />
+      </label>
+
+      <label>
+        <span>Password</span>
+        <input type="password" formControlName="password" placeholder="Enter password" />
+      </label>
+
+      <label>
+        <span>Role</span>
+        <select formControlName="role">
+          <option value="admin">Admin</option>
+          <option value="user">User</option>
+        </select>
+      </label>
+
+      <p class="field-error" *ngIf="loginForm.invalid && loginForm.touched">
+        Username, password, and role are required.
+      </p>
+
+      <p class="submit-error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+      <button type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Signing in...' : 'Sign in' }}
+      </button>
+    </form>
+  </section>
+</main>

@@ -1,0 +1,319 @@
+<main class="dashboard-page">
+
+  <!-- main wrapper -->
+  <section class="dashboard-shell">
+
+    <!-- top header area -->
+    <div class="dashboard-header">
+      <div>
+        <h1>Welcome, {{ user?.name }}</h1>
+        <!-- could probably make this dynamic later -->
+        <p>Admin Dashboard</p>
+      </div>
+
+      <!-- logout button (keeping it simple for now) -->
+      <button type="button" (click)="logout()">Logout</button>
+    </div>
+
+    <!-- nav tabs -->
+    <nav class="dashboard-nav" aria-label="Admin sections">
+      <button
+        type="button"
+        class="nav-link"
+        [class.active]="activeTab() === 'equipment'"
+        (click)="setActiveTab('equipment')"
+      >
+        Equipment Management
+      </button>
+
+      <button
+        type="button"
+        class="nav-link"
+        [class.active]="activeTab() === 'users'"
+        (click)="setActiveTab('users')"
+      >
+        User Management
+      </button>
+    </nav>
+
+    <!-- ================= EQUIPMENT SECTION ================= -->
+    <section class="admin-section" *ngIf="activeTab() === 'equipment'">
+
+      <div class="section-heading">
+        <h2>Equipment Management</h2>
+        <p>Add, update, and remove equipment records.</p>
+      </div>
+
+      <div class="admin-layout">
+
+        <!-- LEFT: form -->
+        <article class="panel form-panel">
+
+          <!-- heading switches based on edit mode -->
+          <h3>
+            {{ editingEquipId() ? 'Update Equipment' : 'Add Equipment' }}
+          </h3>
+
+          <form
+            class="admin-form"
+            [formGroup]="equipmentForm"
+            (ngSubmit)="saveEquipment()"
+          >
+
+            <!-- name -->
+            <label>
+              <span>Name</span>
+              <input type="text" formControlName="name" />
+            </label>
+
+            <!-- category -->
+            <label>
+              <span>Category</span>
+              <input type="text" formControlName="category" />
+            </label>
+
+            <!-- serial -->
+            <label>
+              <span>Serial Number</span>
+              <input type="text" formControlName="serialNumber" />
+            </label>
+
+            <!-- condition dropdown -->
+            <label>
+              <span>Condition</span>
+              <select formControlName="conditionStatus">
+                <option value="Excellent">Excellent</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Needs Repair">Needs Repair</option>
+              </select>
+            </label>
+
+            <!-- qty -->
+            <label>
+              <span>Quantity</span>
+              <!-- not sure if min=0 is enough validation but okay for now -->
+              <input type="number" formControlName="quantity" min="0" />
+            </label>
+
+            <!-- messages -->
+            <p class="status success" *ngIf="equipmentMsg()">
+              {{ equipmentMsg() }}
+            </p>
+
+            <p class="status error" *ngIf="equipmentErr()">
+              {{ equipmentErr() }}
+            </p>
+
+            <!-- actions -->
+            <div class="form-actions">
+              <button type="submit">
+                {{ editingEquipId() ? 'Update' : 'Add' }}
+              </button>
+
+              <!-- cancel only in edit mode -->
+              <button
+                type="button"
+                class="ghost"
+                *ngIf="editingEquipId()"
+                (click)="cancelEquipmentEdit()"
+              >
+                Cancel
+              </button>
+            </div>
+
+          </form>
+        </article>
+
+        <!-- RIGHT: table -->
+        <article class="panel table-panel">
+
+          <h3>Equipment Inventory</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Serial</th>
+                <th>Condition</th>
+                <th>Qty</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <!-- looping items -->
+              <tr *ngFor="let item of equipmentList()">
+
+                <td>{{ item.name }}</td>
+                <td>{{ item.category }}</td>
+                <td>{{ item.serialNumber }}</td>
+                <td>{{ item.conditionStatus }}</td>
+                <td>{{ item.quantity }}</td>
+
+                <td class="actions">
+                  <!-- edit -->
+                  <button
+                    type="button"
+                    class="small"
+                    (click)="editEquipment(item)"
+                  >
+                    Edit
+                  </button>
+
+                  <!-- delete -->
+                  <button
+                    type="button"
+                    class="small danger"
+                    (click)="deleteEquipment(item)"
+                  >
+                    Delete
+                  </button>
+                </td>
+
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= USERS SECTION ================= -->
+    <section class="admin-section" *ngIf="activeTab() === 'users'">
+
+      <div class="section-heading">
+        <h2>User Management</h2>
+        <p>Register, update, and delete user accounts.</p>
+      </div>
+
+      <div class="admin-layout">
+
+        <!-- form side -->
+        <article class="panel form-panel">
+
+          <h3>
+            {{ editingUsrId() ? 'Update User' : 'Add User' }}
+          </h3>
+
+          <form
+            class="admin-form"
+            [formGroup]="userForm"
+            (ngSubmit)="saveUser()"
+          >
+
+            <label>
+              <span>Name</span>
+              <input type="text" formControlName="name" />
+            </label>
+
+            <label>
+              <span>Email</span>
+              <input type="email" formControlName="email" />
+            </label>
+
+            <label>
+              <span>Username</span>
+              <input type="text" formControlName="username" />
+            </label>
+
+            <label>
+              <span>Role</span>
+              <select formControlName="role">
+                <option value="admin">Admin</option>
+                <option value="user">User</option>
+              </select>
+            </label>
+
+            <!-- password behaves differently on edit -->
+            <label>
+              <span>
+                {{ editingUsrId() ? 'Password (optional)' : 'Password' }}
+              </span>
+              <input type="password" formControlName="password" />
+            </label>
+
+            <!-- messages -->
+            <p class="status success" *ngIf="userMsg()">
+              {{ userMsg() }}
+            </p>
+
+            <p class="status error" *ngIf="userErr()">
+              {{ userErr() }}
+            </p>
+
+            <div class="form-actions">
+
+              <button type="submit">
+                {{ editingUsrId() ? 'Update' : 'Add' }}
+              </button>
+
+              <button
+                type="button"
+                class="ghost"
+                *ngIf="editingUsrId()"
+                (click)="cancelUserEdit()"
+              >
+                Cancel
+              </button>
+
+            </div>
+
+          </form>
+        </article>
+
+        <!-- users table -->
+        <article class="panel table-panel">
+
+          <h3>Registered Users</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <!-- NOTE: using same 'item' var name as above (a bit lazy but works) -->
+              <tr *ngFor="let item of usersList()">
+
+                <td>{{ item.name }}</td>
+                <td>{{ item.email }}</td>
+                <td>{{ item.username }}</td>
+                <td>{{ item.role }}</td>
+
+                <td class="actions">
+                  <button
+                    type="button"
+                    class="small"
+                    (click)="editUser(item)"
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    class="small danger"
+                    (click)="deleteUser(item)"
+                  >
+                    Delete
+                  </button>
+                </td>
+
+              </tr>
+            </tbody>
+          </table>
+
+        </article>
+
+      </div>
+    </section>
+
+  </section>
+</main>

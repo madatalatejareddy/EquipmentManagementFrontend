@@ -1,0 +1,203 @@
+.user-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 20px;
+}
+
+.panel-heading {
+  margin-bottom: 20px;
+}
+
+.panel-heading h2,
+.rental-section h3,
+.equipment-card h3,
+.rental-card h4 {
+  margin: 0;
+  color: #18304c;
+}
+
+.panel-heading p,
+.equipment-card__header p,
+.rental-card__header p {
+  margin: 6px 0 0;
+  color: #54657f;
+}
+
+.filter-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.filter-form label,
+.equipment-meta div,
+.rental-meta div {
+  display: grid;
+  gap: 8px;
+}
+
+.filter-form label.full,
+.form-actions {
+  grid-column: 1 / -1;
+}
+
+.filter-form span,
+.equipment-meta dt,
+.rental-meta dt {
+  font-weight: 600;
+  color: #253854;
+}
+
+.filter-form input,
+.filter-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #c9d5e3;
+  border-radius: 12px;
+  background: #f9fbfe;
+  color: #18304c;
+  font: inherit;
+}
+
+.filter-form input:focus,
+.filter-form select:focus {
+  outline: 2px solid rgba(36, 103, 168, 0.22);
+  border-color: #2467a8;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.form-actions button,
+.equipment-card button,
+.rental-card button {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #1c5f98;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form-actions .ghost {
+  background: #e8eef6;
+  color: #1c3554;
+}
+
+.status {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+}
+
+.status.success {
+  color: #137333;
+}
+
+.status.error {
+  color: #b42318;
+}
+
+.equipment-list,
+.rental-list {
+  display: grid;
+  gap: 14px;
+}
+
+.equipment-card,
+.rental-card {
+  padding: 18px;
+  border: 1px solid #e1e8f0;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.equipment-card__header,
+.rental-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.equipment-meta,
+.rental-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.equipment-meta dd,
+.rental-meta dd {
+  margin: 0;
+  color: #45566f;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: #1c5f98;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.badge.danger {
+  background: #fde8e8;
+  color: #b42318;
+}
+
+.badge.neutral {
+  background: #eef2f7;
+  color: #4f6076;
+}
+
+.rental-section + .rental-section {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e1e8f0;
+}
+
+.rental-card.history {
+  background: #fbfcfe;
+}
+
+.empty-state {
+  padding: 18px;
+  border-radius: 16px;
+  background: #f8fafc;
+  color: #5a6b82;
+  text-align: center;
+}
+
+.empty-state.compact {
+  padding: 14px;
+}
+
+@media (max-width: 920px) {
+  .user-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .filter-form,
+  .equipment-meta,
+  .rental-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions,
+  .equipment-card__header,
+  .rental-card__header {
+    flex-direction: column;
+  }
+}

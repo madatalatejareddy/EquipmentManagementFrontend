@@ -1,0 +1,175 @@
+<main class="dashboard-page">
+  <section class="dashboard-shell">
+    <div class="dashboard-header">
+      <div>
+        <h1>Welcome, {{ user?.name }}</h1>
+        <p>User Dashboard</p>
+      </div>
+
+      <button type="button" (click)="logout()">Logout</button>
+    </div>
+
+    <div class="user-layout">
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Search & Rent Equipment</h2>
+            <p>Find available items, apply filters, and rent for a selected duration.</p>
+          </div>
+        </div>
+
+        <form class="filter-form" [formGroup]="filterForm" (ngSubmit)="searchEquipment()">
+          <label class="full">
+            <span>Search</span>
+            <input type="text" formControlName="search" placeholder="Search by name, category, or serial number" />
+          </label>
+
+          <label>
+            <span>Category</span>
+            <input type="text" formControlName="category" placeholder="e.g. Camera" />
+          </label>
+
+          <label>
+            <span>Condition</span>
+            <select formControlName="condition">
+              <option value="">All</option>
+              <option value="Excellent">Excellent</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+              <option value="Needs Repair">Needs Repair</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Rental Duration (days)</span>
+            <input type="number" formControlName="rentalDays" min="1" max="30" />
+          </label>
+
+          <div class="form-actions">
+            <button type="submit">Search</button>
+            <button type="button" class="ghost" (click)="clearFilters()">Clear</button>
+          </div>
+        </form>
+
+        <p class="status success" *ngIf="equipmentMsg()">{{ equipmentMsg() }}</p>
+        <p class="status error" *ngIf="equipmentErr()">{{ equipmentErr() }}</p>
+
+        <div class="empty-state" *ngIf="isLoadingEquip()">Loading equipment...</div>
+
+        <div class="equipment-list" *ngIf="!isLoadingEquip() && equipmentList().length">
+          <article class="equipment-card" *ngFor="let item of equipmentList()">
+            <div class="equipment-card__header">
+              <div>
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.category }}</p>
+              </div>
+
+              <span class="badge">{{ item.conditionStatus }}</span>
+            </div>
+
+            <dl class="equipment-meta">
+              <div>
+                <dt>Serial</dt>
+                <dd>{{ item.serialNumber }}</dd>
+              </div>
+              <div>
+                <dt>Available</dt>
+                <dd>{{ item.quantity }}</dd>
+              </div>
+            </dl>
+
+            <button type="button" (click)="rentEquipment(item)">Rent</button>
+          </article>
+        </div>
+
+        <div class="empty-state" *ngIf="!isLoadingEquip() && !equipmentList().length">
+          No equipment matches the current filters.
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Rental Management</h2>
+            <p>Review active rentals, due dates, and recent returns.</p>
+          </div>
+        </div>
+
+        <p class="status success" *ngIf="rentalMsg()">{{ rentalMsg() }}</p>
+        <p class="status error" *ngIf="rentalErr()">{{ rentalErr() }}</p>
+
+        <div class="empty-state" *ngIf="isLoadingRentals()">Loading rentals...</div>
+
+        <div class="rental-section" *ngIf="!isLoadingRentals()">
+          <h3>Current Rentals</h3>
+
+          <div class="rental-list" *ngIf="currentRentals().length; else noCurrentRentals">
+            <article class="rental-card" *ngFor="let rental of currentRentals()">
+              <div class="rental-card__header">
+                <div>
+                  <h4>{{ rental.equipmentName }}</h4>
+                  <p>{{ rental.category }} • {{ rental.serialNumber }}</p>
+                </div>
+
+                <span class="badge danger" *ngIf="rental.overdue">Overdue</span>
+              </div>
+
+              <dl class="rental-meta">
+                <div>
+                  <dt>Rented</dt>
+                  <dd>{{ formatDateTime(rental.rentedAt) }}</dd>
+                </div>
+                <div>
+                  <dt>Due</dt>
+                  <dd>{{ formatDate(rental.dueDate) }}</dd>
+                </div>
+                <div>
+                  <dt>Duration</dt>
+                  <dd>{{ rental.rentalDays }} day(s)</dd>
+                </div>
+              </dl>
+
+              <button type="button" (click)="returnRental(rental)">Return</button>
+            </article>
+          </div>
+
+          <ng-template #noCurrentRentals>
+            <div class="empty-state compact">No active rentals.</div>
+          </ng-template>
+        </div>
+
+        <div class="rental-section rental-history" *ngIf="!isLoadingRentals()">
+          <h3>Rental History</h3>
+
+          <div class="rental-list" *ngIf="rentalHistory().length; else noRentalHistory">
+            <article class="rental-card history" *ngFor="let rental of rentalHistory()">
+              <div class="rental-card__header">
+                <div>
+                  <h4>{{ rental.equipmentName }}</h4>
+                  <p>{{ rental.category }} • {{ rental.serialNumber }}</p>
+                </div>
+
+                <span class="badge neutral">Returned</span>
+              </div>
+
+              <dl class="rental-meta">
+                <div>
+                  <dt>Rented</dt>
+                  <dd>{{ formatDateTime(rental.rentedAt) }}</dd>
+                </div>
+                <div>
+                  <dt>Returned</dt>
+                  <dd>{{ rental.returnedAt ? formatDateTime(rental.returnedAt) : '-' }}</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+
+          <ng-template #noRentalHistory>
+            <div class="empty-state compact">No rental history yet.</div>
+          </ng-template>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>

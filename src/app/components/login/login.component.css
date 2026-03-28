@@ -1,0 +1,108 @@
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(28, 126, 214, 0.2), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(252, 176, 69, 0.28), transparent 32%),
+    linear-gradient(135deg, #f5f7eb 0%, #eef4ff 100%);
+}
+
+.login-card {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  overflow: hidden;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 24px 80px rgba(25, 42, 70, 0.16);
+}
+
+.login-copy {
+  padding: 48px;
+  background: linear-gradient(160deg, #153b66 0%, #2467a8 100%);
+  color: #f7fbff;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffd58a;
+}
+
+.login-copy h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.02;
+}
+
+.login-form {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: 48px;
+}
+
+.login-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.login-form span {
+  font-weight: 600;
+  color: #213047;
+}
+
+.login-form input,
+.login-form select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #cad5e2;
+  border-radius: 14px;
+  background: #f8fbff;
+  color: #1a2940;
+  font: inherit;
+}
+
+.login-form input:focus,
+.login-form select:focus {
+  outline: 2px solid rgba(36, 103, 168, 0.22);
+  border-color: #2467a8;
+}
+
+.field-error,
+.submit-error {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #b42318;
+}
+
+.login-form button {
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #205f9b 0%, #f59e0b 100%);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+@media (max-width: 860px) {
+  .login-card {
+    grid-template-columns: 1fr;
+  }
+
+  .login-copy,
+  .login-form {
+    padding: 28px;
+  }
+}
